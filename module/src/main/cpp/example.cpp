@@ -12,7 +12,7 @@
  * PERFORMANCE OF THIS SOFTWARE.
  */
 
-#include <cstdlib>
+#include <stdlib.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <android/log.h>

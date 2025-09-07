@@ -28,7 +28,8 @@ android {
             cmake {
                 cppFlags("-std=c++20")
                 arguments(
-                    "-DANDROID_STL=none",
+//                    使用共享库
+                    "-DANDROID_STL=c++_static",
                     "-DMODULE_NAME=$moduleId"
                 )
             }

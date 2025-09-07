@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(sample)
 
+# 设置 C++ 标准
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 set(LINKER_FLAGS "-ffixed-x18 -Wl,--hash-style=both")
 
 set(CXX_FLAGS "${CXX_FLAGS} -fno-exceptions -fno-rtti -fvisibility=hidden -fvisibility-inlines-hidden")
@@ -11,6 +15,9 @@ set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${LINKER_FLAGS}")
 set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} ${LINKER_FLAGS}")
 
 add_library(${MODULE_NAME} SHARED example.cpp)
-target_link_libraries(${MODULE_NAME} cxx log)
+#target_link_libraries(${MODULE_NAME} cxx log)
 
-add_subdirectory(external)
+target_link_libraries(${MODULE_NAME}
+        log
+)
+#add_subdirectory(external)

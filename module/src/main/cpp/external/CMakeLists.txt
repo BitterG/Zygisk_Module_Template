@@ -82,7 +82,7 @@ set(LIBCXXABI_SOURCES
         stdlib_stdexcept.cpp
         stdlib_typeinfo.cpp
 )
-list(TRANSFORM LIBCXXABI_SOURCES PREPEND libcxx/src/abi/)
+list(TRANSFORM LIBCXXABI_SOURCES PREPEND libcxxabi/src/)
 set(LIBCXXABI_FLAGS
         -Wno-macro-redefined
         -Wno-unknown-attributes
