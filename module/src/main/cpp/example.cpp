@@ -16,14 +16,16 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <android/log.h>
+#include <string.h>
 
 #include "zygisk.hpp"
+#include "frida.h"
 
 using zygisk::Api;
 using zygisk::AppSpecializeArgs;
 using zygisk::ServerSpecializeArgs;
 
-#define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, "MyModule", __VA_ARGS__)
+//#define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, "MyModule", __VA_ARGS__)
 
 class MyModule : public zygisk::ModuleBase {
 public:
@@ -57,7 +59,17 @@ private:
         LOGD("process=[%s], r=[%u]\n", process, r);
 
         // Since we do not hook any functions, we should let Zygisk dlclose ourselves
-        api->setOption(zygisk::Option::DLCLOSE_MODULE_LIBRARY);
+//        通知卸载避免浪费资源
+//        api->setOption(zygisk::Option::DLCLOSE_MODULE_LIBRARY);
+
+        if (strstr("com.example.myapplication", process)){
+            startHook("/data/local/tmp/hook.js");
+            LOGD("当前进程%s", process);
+        } else{
+            // 通知卸载避免浪费资源
+            // Since we do not hook any functions, we should let Zygisk dlclose ourselves
+            api->setOption(zygisk::Option::DLCLOSE_MODULE_LIBRARY);
+        }
     }
 
 };

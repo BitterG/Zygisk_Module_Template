@@ -14,10 +14,20 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${CXX_FLAGS}")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${LINKER_FLAGS}")
 set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} ${LINKER_FLAGS}")
 
-add_library(${MODULE_NAME} SHARED example.cpp)
+add_library(${MODULE_NAME} SHARED example.cpp frida-gumjs-example.cpp)
 #target_link_libraries(${MODULE_NAME} cxx log)
+
+
+#add_subdirectory(external)
+
+#添加gumjs静态库
+add_library(gumjs STATIC IMPORTED)
+set_target_properties(gumjs PROPERTIES
+        IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/../../libs/${ANDROID_ABI}/libfrida-gumjs.a
+)
+
 
 target_link_libraries(${MODULE_NAME}
         log
+        gumjs
 )
-#add_subdirectory(external)
